@@ -1,0 +1,53 @@
+/* demo-4 client notes (4 Dec 2026) */
+.door .brand .bfull{text-transform:none;letter-spacing:.02em;font-weight:600;opacity:.85}
+.dlab .bfull{display:none}
+.d4n-fqall{margin:18px 0 0}
+.d4n-fqall a{font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.d4n-fqall a:hover{text-decoration-thickness:2px}
+/* ACT film finder, as the Brezo seal check */
+.fm-check .fm-ctl{padding:0;position:static;background:none;border:0;box-shadow:none}
+.fm-res .m{transition:opacity .35s,border-color .2s,box-shadow .2s}
+.fm-res .m:hover{border-color:var(--acc)}
+.fm-res .m[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.fm-res .m.no:hover{opacity:.75}
+@media (prefers-reduced-motion:reduce){.fm-res .m{transition:none}}
+/* 4 Dec: Applications tags fill with ink on hover, like the buttons */
+.hp #s-ind .chip{--aeInk:var(--brand);cursor:pointer;transition-property:color,border-color,background-color}
+.hp #s-ind .chip.ae-on{color:var(--brandInk,#fff)!important;border-color:var(--brand)!important}
+.hp #s-ind .chip[aria-pressed="true"]{--aeInk:color-mix(in srgb,var(--brand) 70%,#000)}
+/* 4 Dec: ACT hub Applications, three groups */
+.d3-fits.d4n-apps3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.d3-fits.d4n-apps3{grid-template-columns:1fr}}
+
+/* 5 Dec: homepage panels, Applications as tags */
+.finder.d4n-apps .ch span{border-radius:30px;padding:6px 11px;font:500 13px/1.2 var(--fB);background:rgba(17,21,12,.62);border:1px solid rgba(238,240,230,.38);color:#EEF0E6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* 5 Dec: FAQ page, heading and questions in one section */
+.pghead .d4n-fq{margin-top:clamp(8px,2cqi,20px);max-width:none}
+/* 5 Dec: ACT hub Substrates, material finder (Substrates Lab option 8) */
+.d4n-mf{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:stretch;margin-top:clamp(18px,3cqi,32px)}
+@media (max-width:760px){.d4n-mf{grid-template-columns:minmax(0,1fr)}}
+.d4n-mf .mf-l{display:grid;gap:6px;align-content:start}
+.d4n-mf .mf-l button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:12px;padding:11px 14px;font:500 15px/1.25 var(--fB);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.d4n-mf .mf-l button small{font:500 11px/1 var(--fM,ui-monospace,monospace);color:var(--muted);white-space:nowrap}
+.d4n-mf .mf-l button:hover{border-color:var(--ink)}
+.d4n-mf .mf-l button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.d4n-mf .mf-l button[aria-pressed="true"] small{color:#CFC8B6}
+.d4n-mf .mf-p{display:grid}
+.d4n-mf .mf-c{border-radius:20px;overflow:hidden;background:var(--surf);border:1px solid var(--line);display:grid;grid-template-rows:minmax(190px,1fr) auto}
+.d4n-mf .mf-c[hidden]{display:none}
+.d4n-mf .mf-s{position:relative;min-height:190px}
+.d4n-mf .mf-s span{position:absolute;left:16px;bottom:14px;font:600 12px/1 var(--fM,ui-monospace,monospace);letter-spacing:.06em;text-transform:uppercase;background:rgba(255,253,248,.9);color:#1F1D17;padding:6px 9px;border-radius:9px}
+.d4n-mf .mf-b{padding:18px 20px;display:grid;gap:8px}
+.d4n-mf .mf-b h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.d4n-mf .mf-b p{margin:0;color:var(--muted)}
+.d4n-mf .mf-r{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.d4n-mf .mf-pill{font:500 12px/1 var(--fM,ui-monospace,monospace);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+.d4n-mf .mf-go{font-weight:600;color:var(--olive);text-decoration:none}
+.d4n-mf .mf-go:hover{text-decoration:underline}
+.d4n-mf .m-mono{background:linear-gradient(125deg,#E7EEEB 0%,#FBFDFC 32%,#DCE6E2 52%,#F6FAF8 70%,#E2EAE6 100%)}
+.d4n-mf .m-multi{background:repeating-linear-gradient(180deg,#E6EDE0 0 12%,#DDE5EF 12% 24%,#EFE6D9 24% 36%),linear-gradient(#fff,#fff)}
+.d4n-mf .m-metal{background:linear-gradient(115deg,#8E959C 0%,#E9EDF0 22%,#9AA1A8 40%,#F4F6F7 58%,#A2A9AF 78%,#D7DCE0 100%)}
+.d4n-mf .m-cast{background:radial-gradient(rgba(31,29,23,.06) 1px,transparent 1.5px) 0 0/5px 5px,linear-gradient(160deg,#EDEAE2,#F7F5EF 60%,#E6E2D8)}
+.d4n-mf .m-bopp{background:repeating-linear-gradient(90deg,rgba(113,87,184,.06) 0 2px,transparent 2px 9px),linear-gradient(135deg,#EAF0F4 0%,#FCFDFE 45%,#E1E9EF 100%)}
+.d4n-mf .m-woven{background:repeating-linear-gradient(0deg,rgba(120,104,60,.22) 0 7px,transparent 7px 9px),repeating-linear-gradient(90deg,rgba(150,132,80,.28) 0 7px,transparent 7px 9px),#E9DFC0}
+.d4n-mf .m-pet{background:linear-gradient(135deg,#E3ECF7 0%,#FAFCFF 42%,#D9E5F3 70%,#F2F6FB 100%)}

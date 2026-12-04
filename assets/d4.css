@@ -1,0 +1,21 @@
+/* demo-4 changes: the "How it works" sections on the ACT and ICS main pages */
+#h-how .fm-sys,#h-how .bz-steps{margin-top:22px}
+#h-how .bz-band{margin-top:22px}
+@media (max-width:760px){#h-how .fm-sys,#h-how .bz-steps{grid-template-columns:1fr 1fr;gap:12px}}
+/* homepage "Our products": the one-question finder sits on the dark product photo, so its answers are dark glass with light text */
+#s-hero .door .finder .ch button{background:rgba(17,21,12,.62);border:1px solid rgba(238,240,230,.38);color:#EEF0E6;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;transition:background .2s,border-color .2s}
+#s-hero .door .finder .ch button:hover{background:rgba(87,102,48,.55);border-color:#EEF0E6}
+#s-hero .door .finder .ch button[aria-pressed="true"]{background:#576630;border-color:#A9B97A;color:#FFFFFF}
+#s-hero .door .finder .q,#s-hero .door .finder .res{color:#EEF0E6}
+#s-hero .door .finder .res{border-top-color:rgba(238,240,230,.28)}
+/* Products menu: the Simco-Ion logo is wide, so its tile is wider than the square product tiles */
+.megap a:has(.mg-logo){grid-template-columns:92px 1fr}
+.megap a img.mg-logo{width:92px;height:52px;padding:6px 8px;box-sizing:border-box;object-fit:contain}
+/* PlasmaRight Textiles / Grains: what the treatment improves, as a grid of small cards */
+.d4-bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.d4-bens .p-card{display:flex;gap:12px;align-items:center;min-height:76px}
+.d4-bens .p-card::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(87,102,48,.14)}
+@media (max-width:760px){.d4-bens{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.d4-bens{grid-template-columns:1fr}}
+/* the Cables page has one view only, so its view tabs stay hidden */
+.ob-tabs[hidden]{display:none!important}
