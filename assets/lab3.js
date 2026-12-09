@@ -49,7 +49,7 @@ function noSink(root){
 }
 /* ---------- product pages: one row of series buttons in every opening ----------
    Each button works through the page's own controls, so the picture, description and specs follow the pick:
-   film series use the page's own series switch; Brezo keeps its model ladder; 3D objects switches FTS-3D / ACT CBL
+   film series use the page's own series switch; Brezo keeps its model ladder; 3D objects switches ACT-3D / ACT CBL
    through its view tabs; Aurae picks its MS or SS 304 build; Simco-Ion swaps the product photo and marks the product;
    woven fabric has one series, shown as a single selected button. */
 const FILM_ORDER = ['ACT MML', 'ACT MML IBC', 'ACT MNL', 'ACT ABA', 'ACT CM/BR', 'ACT NCF', 'ACT LBL CM'];
@@ -68,7 +68,7 @@ function seriesRow(){
     if (page === 'films'){
       const cards = [...pp.querySelectorAll('#fmCards [data-s]')]; if (!cards.length) return; // the page has not started yet
       cards.sort((a, b2) => FILM_ORDER.indexOf(txt(a.querySelector('b'))) - FILM_ORDER.indexOf(txt(b2.querySelector('b'))));
-      html = cards.map(c => btn(escH(txt(c.querySelector('b'))), escH(txt(c.querySelector('.sub, span')).split(' · ')[0]), c.getAttribute('aria-pressed') === 'true', `data-s="${c.dataset.s}"`)).join('');
+      html = cards.map(c => btn(escH(txt(c.querySelector('b'))), escH(txt(c.querySelector('.sub') || c.querySelector('span')).split(' · ')[0]), c.getAttribute('aria-pressed') === 'true', `data-s="${c.dataset.s}"`)).join('');
     } else if (page === 'objects'){
       const chips = [...pp.querySelectorAll('[data-spec]')]; if (!chips.length) return;
       html = chips.map(c => { const [n, sub] = txt(c).split(' · '); return btn(escH(n), escH(sub || ''), c.getAttribute('aria-pressed') === 'true', `data-l3k="${c.dataset.spec === 'cbl' ? 'cable' : 'part'}" data-l3spec="${c.dataset.spec}"`); }).join('');

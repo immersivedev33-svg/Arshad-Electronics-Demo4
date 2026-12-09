@@ -12,33 +12,33 @@
 'use strict';
 // [series, model, treatment width, line speed (m/min), generators], as printed in the model table
 const M = [
-  ['MNL', 'MNL V 2/2', '500 – 800 mm', '40', ['FTS 1000']],
-  ['MNL', 'MNL S 2/2', '625 – 800 mm', '40', ['FTS 1000']],
-  ['ABA', 'ABA 3/2', '750 – 900 mm', '80', ['FTS 2000']],
-  ['ABA', 'ABA 4/3', '900 – 1000 mm', '80', ['FTS 2000']],
-  ['MML', 'MML P 4/3', '1000 – 1500 mm', '80', ['FTS 3000', 'FTS 5000']],
-  ['MML', 'MML P 6/5', '1500 – 1800 mm', '80 – 100', ['FTS 5000', 'FTS 7500']],
-  ['MML', 'MML M 4/3', '1250 – 1500 mm', '80', ['FTS 3000', 'FTS 5000']],
-  ['MML', 'MML M 6/4', '1600 – 1800 mm', '80', ['FTS 5000', 'FTS 7500']],
-  ['MML', 'MML M 6/5', '1800 – 2100 mm', '80 – 100', ['FTS 7500', 'FTS 9000']],
-  ['IBC', 'IBC 6/5', '1800 – 2500 mm', '100 – 120', ['FTS 9000', 'FTS 12000']],
-  ['NCF', 'NCF S 6/3', '1500 mm', '100', ['FTS 3000', 'FTS 5000']],
-  ['NCF', 'NCF S2 6/3', '1500 mm', '200', ['FTS 5000', 'FTS 7500']],
-  ['CM/BR', 'BR 2 (6/3)', '1350 mm', '80 – 100', ['FTS 3000', 'FTS 5000']],
-  ['CM/BR', 'BR 3 (8/3)', '1350 mm', '150 – 200', ['FTS 5000', 'FTS 7500']],
-  ['CM/BR', 'BR 4 (8/3)', '1350 mm', '200 – 250', ['FTS 7500']],
-  ['CM/BR', 'CM 3 6/3', '1310 mm', '100 – 150', ['FTS 3000', 'FTS 5000']],
-  ['CM/BR', 'CM 4 6/4', '1310 mm', '150 – 200', ['FTS 5000', 'FTS 7500']],
-  ['CM/BR', 'CM 6 6/4', '1310 mm', '200 – 300', ['FTS 7500']],
-  ['CBL', 'CBL', '400 mm', '100', ['FTS 1000', 'FTS 2000']],
-  ['LBL CM', 'LBL CM 2 4/2', '400 mm', '50 – 100', ['FTS 1000', 'FTS 2000']],
-  ['LBL CM', 'LBL CM 3 6/3', '400 mm', '100 – 150', ['FTS 2000']],
-  ['LBL CM', 'LBL CM 4 6/3', '400 mm', '100 – 150', ['FTS 2000']]
+  ['MNL', 'MNL V 2/2', '500 – 800 mm', '40', ['ACT 1000']],
+  ['MNL', 'MNL S 2/2', '625 – 800 mm', '40', ['ACT 1000']],
+  ['ABA', 'ABA 3/2', '750 – 900 mm', '80', ['ACT 2000']],
+  ['ABA', 'ABA 4/3', '900 – 1000 mm', '80', ['ACT 2000']],
+  ['MML', 'MML P 4/3', '1000 – 1500 mm', '80', ['ACT 3000', 'ACT 5000']],
+  ['MML', 'MML P 6/5', '1500 – 1800 mm', '80 – 100', ['ACT 5000', 'ACT 7500']],
+  ['MML', 'MML M 4/3', '1250 – 1500 mm', '80', ['ACT 3000', 'ACT 5000']],
+  ['MML', 'MML M 6/4', '1600 – 1800 mm', '80', ['ACT 5000', 'ACT 7500']],
+  ['MML', 'MML M 6/5', '1800 – 2100 mm', '80 – 100', ['ACT 7500', 'ACT 9000']],
+  ['IBC', 'IBC 6/5', '1800 – 2500 mm', '100 – 120', ['ACT 9000', 'ACT 12000']],
+  ['NCF', 'NCF S 6/3', '1500 mm', '100', ['ACT 3000', 'ACT 5000']],
+  ['NCF', 'NCF S2 6/3', '1500 mm', '200', ['ACT 5000', 'ACT 7500']],
+  ['CM/BR', 'BR 2 (6/3)', '1350 mm', '80 – 100', ['ACT 3000', 'ACT 5000']],
+  ['CM/BR', 'BR 3 (8/3)', '1350 mm', '150 – 200', ['ACT 5000', 'ACT 7500']],
+  ['CM/BR', 'BR 4 (8/3)', '1350 mm', '200 – 250', ['ACT 7500']],
+  ['CM/BR', 'CM 3 6/3', '1310 mm', '100 – 150', ['ACT 3000', 'ACT 5000']],
+  ['CM/BR', 'CM 4 6/4', '1310 mm', '150 – 200', ['ACT 5000', 'ACT 7500']],
+  ['CM/BR', 'CM 6 6/4', '1310 mm', '200 – 300', ['ACT 7500']],
+  ['CBL', 'CBL', '400 mm', '100', ['ACT 1000', 'ACT 2000']],
+  ['LBL CM', 'LBL CM 2 4/2', '400 mm', '50 – 100', ['ACT 1000', 'ACT 2000']],
+  ['LBL CM', 'LBL CM 3 6/3', '400 mm', '100 – 150', ['ACT 2000']],
+  ['LBL CM', 'LBL CM 4 6/3', '400 mm', '100 – 150', ['ACT 2000']]
 ];
 const NAME = { 'MNL': 'ACT MNL', 'ABA': 'ACT ABA', 'MML': 'ACT MML', 'IBC': 'ACT MML IBC', 'NCF': 'ACT NCF', 'CM/BR': 'ACT CM/BR', 'LBL CM': 'ACT LBL CM', 'CBL': 'ACT CBL' };
 const KEY = Object.fromEntries(Object.entries(NAME).map(([k, n]) => [n, k]));
 // the photo view's photo for each series button (site.js SITEPH ids)
-const PH = { 'ACT MNL': 'mnl', 'ACT ABA': 'mnl-aba', 'ACT MML': 'mml', 'ACT MML IBC': 'mml-ibc', 'ACT NCF': 'ncf', 'ACT CM/BR': 'cm-br', 'ACT LBL CM': 'lbl-cm', 'ACT CBL': 'act/cbl', 'FTS-3D': 'cds-3d' };
+const PH = { 'ACT MNL': 'mnl', 'ACT ABA': 'mnl-aba', 'ACT MML': 'mml', 'ACT MML IBC': 'mml-ibc', 'ACT NCF': 'ncf', 'ACT CM/BR': 'cm-br', 'ACT LBL CM': 'lbl-cm', 'ACT CBL': 'act/cbl', 'ACT-3D': 'cds-3d' };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
 const num = s => +String(s).replace(/\D/g, '');
@@ -50,8 +50,8 @@ function genRange(k){
 
 window.ACT = {
   models: M,
-  family: () => `<figure class="act-fam"><div class="act-fam-pic"><img class="zoomable" src="img/act/family.webp" alt="Four FTS corona generators of different sizes, side by side"></div>
-    <figcaption>FTS generators, from FTS 1000 to FTS 12000</figcaption></figure>`,
+  family: () => `<figure class="act-fam"><div class="act-fam-pic"><img class="zoomable" src="img/act/family.webp" alt="Four ACT corona generators of different sizes, side by side"></div>
+    <figcaption>ACT generators, from ACT 1000 to ACT 12000</figcaption></figure>`,
   glow: (head, body) => `<div class="act-glow"><img src="img/act/glow-band.jpg" alt="Violet corona discharge between the electrode and the treater roll" loading="lazy" decoding="async">
     <div class="act-glow-tx">${head}<div class="prose">${body}</div></div></div>`
 };
@@ -147,8 +147,8 @@ const D = {
   'Generator': ['Generador', 'Генератор'],
   'From the model table in Arshad’s {0} catalogue.': ['De la tabla de modelos del catálogo {0} de Arshad.', 'Из таблицы моделей в каталоге Arshad {0} года.'],
   'Catalogue photo. There is no 3D model of this series yet.': ['Foto del catálogo. Aún no hay modelo 3D de esta serie.', 'Фото из каталога. 3D-модели этой серии пока нет.'],
-  'FTS generators, from FTS {0} to FTS {1}': ['Generadores FTS, del FTS {0} al FTS {1}', 'Генераторы FTS: от FTS {0} до FTS {1}'],
-  'Four FTS corona generators of different sizes, side by side': ['Cuatro generadores corona FTS de distintos tamaños, uno al lado del otro', 'Четыре генератора FTS разного размера рядом'],
+  'ACT generators, from ACT {0} to ACT {1}': ['Generadores ACT, del ACT {0} al ACT {1}', 'Генераторы ACT: от ACT {0} до ACT {1}'],
+  'Four ACT corona generators of different sizes, side by side': ['Cuatro generadores corona ACT de distintos tamaños, uno al lado del otro', 'Четыре генератора ACT разного размера рядом'],
   'Violet corona discharge between the electrode and the treater roll': ['Descarga corona violeta entre el electrodo y el rodillo de tratamiento', 'Фиолетовый коронный разряд между электродом и валом'],
   'ACT LBL CM: two narrow web label treater stations': ['ACT LBL CM: dos estaciones de tratamiento para etiquetas de banda estrecha', 'ACT LBL CM: две станции обработки узкорулонных этикеток'],
   'What is corona treatment?': ['¿Qué es el tratamiento corona?', 'Что такое коронная обработка?'],

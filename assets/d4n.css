@@ -51,3 +51,7 @@
 .d4n-mf .m-bopp{background:repeating-linear-gradient(90deg,rgba(113,87,184,.06) 0 2px,transparent 2px 9px),linear-gradient(135deg,#EAF0F4 0%,#FCFDFE 45%,#E1E9EF 100%)}
 .d4n-mf .m-woven{background:repeating-linear-gradient(0deg,rgba(120,104,60,.22) 0 7px,transparent 7px 9px),repeating-linear-gradient(90deg,rgba(150,132,80,.28) 0 7px,transparent 7px 9px),#E9DFC0}
 .d4n-mf .m-pet{background:linear-gradient(135deg,#E3ECF7 0%,#FAFCFF 42%,#D9E5F3 70%,#F2F6FB 100%)}
+
+/* 9 Dec: films page, Safety and interlocks box removed */
+#series.fm-detail .p-grid2:not(:has(.p-stage)){grid-template-columns:1fr}
+#series.fm-detail .p-grid2:not(:has(.p-stage)) > div:first-child{display:none}

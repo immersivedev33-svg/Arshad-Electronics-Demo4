@@ -146,7 +146,7 @@ function pgAbout(){
   const A = SDX.ABOUT;
   return `<section class="psec pghead" id="a-head" data-sec="About us" data-hero><div class="wrap"><span class="eb">${esc(A.eb)}</span><h1>${esc(A.h)}</h1><p class="lead">${esc(A.history)}</p></div></section>` +
     sec('', 'a-focus', 'Our focus', `<div class="two"><div class="prose rv"><p>${esc(A.focus)}</p><p>${esc(A.motto)}</p><p>${esc(A.expertise)}</p></div><div style="display:grid;gap:14px;align-content:start"><span class="eb">We focus on ensuring</span><div class="vals">${A.values.map(v => `<span>${esc(v)}</span>`).join('')}</div></div></div>`) +
-    sec('band', 'a-presence', 'Our presence', `${SHd('Our presence', 'Fifty years in printing and packaging', A.presence)}${numsRow(A.numbers)}<div style="margin-top:18px"><span class="eb" style="margin-bottom:10px">Service centres</span><div class="centres" style="margin-top:10px">${A.centres.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>`) +
+    sec('band', 'a-presence', 'Our presence', `${SHd('Our presence', 'Fifty-five years in printing and packaging', A.presence)}${numsRow(A.numbers)}<div style="margin-top:18px"><span class="eb" style="margin-bottom:10px">Service centres</span><div class="centres" style="margin-top:10px">${A.centres.map(c => `<span>${esc(c)}</span>`).join('')}</div></div>`) +
     sec('', 'a-timeline', 'Timeline', `${SHd('Milestones', '1971 to today')}${timeline(X.abTimeline)}`) +
     sec('', 'a-strengths', 'Strengths', `${SHd('Our expertise', 'Timeless products with a fine regard for detail')}<div class="strengths rv" data-v="${X.abStrengths}">${A.strengths.map(s => `<div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join('')}</div>`) +
     sec('', 'a-quotes', 'Testimonials', `${SHd('What they say', 'Testimonials')}${quotes(X.abQuotes)}`) +
@@ -193,7 +193,7 @@ const PARTS = {
   brezo: { hero: '.bz-hero', heroWrap: true, stage: '#bzStage', ctrls: ['.bz-ladder'], figs: '#bzFigs', howx: '#how', models: [], specs: ['#datasheet', '#compare'], demos: [['Will it seal?', '#check']], ind: null, ownInd: 'section.p-sec:has(.ind)' },
   aurae: { hero: '.au-hero', heroWrap: true, stage: '#auStage', ctrls: [], figs: '.au-nums', howx: 'section.p-sec:has(.au-prose)', models: [], specs: ['section.p-sec:has(.p-spec)'], demos: [], ind: null, ownInd: 'section.p-sec:has(.au-inds)' },
   films: { hero: '.fm-hero', heroWrap: false, stage: '#fmStage', stageMove: true, ctrls: [], figs: null, kf: [['7', '', 'film series'], ['400–2600', ' mm', 'web widths'], ['300', ' m/min', 'top line speed']], howx: '#how', models: [], specs: ['#series'], demos: [['Find your series', '#finder'], ['Dyne pen', 'section.p-sec:has(#fmPen)']], ind: null },
-  woven: { hero: '.wv-sheet', heroWrap: true, stage: '#wvStage', ctrls: [], figs: '.wv-head .p-figs', howx: null, models: [], specs: ['section.p-sec:has(.wv-parts)'], demos: [['Pre-lump sensor', '.wv-lump']], ind: null },
+  woven: { hero: '.wv-sheet', heroWrap: true, stage: '#wvStage', ctrls: [], figs: '.wv-head .p-figs', howx: null, models: [], specs: ['section.p-sec:has(.p-spec)'], demos: [['Pre-lump sensor', '.wv-lump']], ind: null },
   objects: { hero: '.ob-hero', heroWrap: true, stage: '.ob-stage', ctrls: [], stageCtrls: ['.ob-tabs'], figs: null, kf: [['100', ' m/min', 'line speed'], ['400', ' mm', 'width'], ['1', '', 'pass to print-ready']], howx: null, models: [], specs: ['section.p-sec:has(#obSpec)'], demos: [['Why treat before printing', 'section.p-sec:has(#obPrint)']], ind: null },
   simco: { hero: '.io-hero', heroWrap: true, stage: null, heroPhoto: ['img/site/simco-system.webp', 'Simco-Ion IQ Power static eliminator system'], preDemos: [['Static simulator', ['.io-sym', '.io-stage']]], ctrls: [], figs: null, kf: [['2', '', 'Simco-Ion products'], [String(new Set([...PD.simco.plastics, ...PD.simco.packaging]).size), '', 'processes served'], ['4', '', 'symptoms it fixes']], howx: null, models: [], specs: ['section.p-sec:has(.io-apps)'], demos: [], ind: 'section.p-sec:has([data-proc])' }
 };
@@ -219,7 +219,7 @@ const FEAT = {
     ['units', 'Units toggle on the parts list', 'qol', 'css'], ['copy', 'Copy / save spec', 'qol', 'css'], ['sl', 'Shortlist', 'qol', 'css'], ['enq', 'Enquiry with width and speed', 'qol', 'hide:#enq']],
   objects: [
     ['float', 'Cards float on hover', 'motion', 'css'], ['conveyor', 'Parts ride the conveyor under the head', 'motion', 'js'], ['cable', 'Ink-jet print sweeps across the cable', 'motion', 'hide:.ob-tabs [data-k="cable"]'],
-    ['stage', 'Live 3D FTS-3D with parts or a pipe running under the electrode', 'assets', 'stage'], ['cable', 'Cable demo: treated vs untreated ink-jet print', 'assets', 'hide:.ob-tabs [data-k="cable"]'], ['print', 'Print test that shows beading vs crisp marks', 'assets', 'hide:.ob-print'],
+    ['stage', 'Live 3D ACT-3D with parts or a pipe running under the electrode', 'assets', 'stage'], ['cable', 'Cable demo: treated vs untreated ink-jet print', 'assets', 'hide:.ob-tabs [data-k="cable"]'], ['print', 'Print test that shows beading vs crisp marks', 'assets', 'hide:.ob-print'],
     ['spectabs', '3D and CBL specs as tabs', 'qol', 'hide:.p-chips:has([data-spec])'], ['ucs', 'Units, copy, save, shortlist', 'qol', 'css'], ['enq', 'Enquiry with object size', 'qol', 'hide:#enq']],
   simco: [
     ['particles', 'Charged particles drift and stick', 'motion', 'always:part of the static simulator below'], ['ions', 'Ions stream from the bar and neutralise the charge', 'motion', 'always:part of the static simulator below'], ['meter', 'Charge meter falls when the bar is on', 'motion', 'always:part of the static simulator below'],
@@ -323,7 +323,7 @@ function compose(pp, b, mode){
     el.innerHTML = `<div class="wrap">${own ? SHd(own.dataset.d3eb, own.dataset.d3h) : SHd('More about ' + pg.t, 'From this page')}<div class="slot"></div></div>`;
     (own ? [...($('.p-wrap', own) || own).children] : left).forEach(ch => $('.slot', el).appendChild(ch)); if (own) own.remove(); return el;
   };
-  const order = mode === 'family' ? ORDER[fam] : ORDER.template;
+  const order = b.id === 'woven' ? ['hero', 'specs', 'models', 'demo', 'how', 'ind', 'faq', 'enq'] : mode === 'family' ? ORDER[fam] : ORDER.template;
   const out = [];
   let moreDone = false;
   const more = () => { if (moreDone) return; moreDone = true; const m = extras(); if (m) out.push(m); };

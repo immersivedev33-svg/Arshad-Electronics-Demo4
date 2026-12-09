@@ -22,7 +22,7 @@ const PRODUCT_ORDER = ['films', 'woven', 'objects', 'brezo', 'aurae', 'simco'];
 const ABOUT = {
   eb: 'Our history',
   h: 'Established in 1971',
-  history: 'Established in the year 1971, our company had been innovative in producing the latest technology and the most advanced systems of Corona Surface Treaters and Induction Cap Sealers in India. Built on solid fundamentals of the late Mr. A G Moolji, Arshad Electronics carries his legacy of precision and quality with a success streak of 50 years.',
+  history: 'Established in the year 1971, our company had been innovative in producing the latest technology and the most advanced systems of Corona Surface Treaters and Induction Cap Sealers in India. Built on solid fundamentals of the late Mr. A G Moolji, Arshad Electronics carries his legacy of precision and quality with a success streak of 55 years.',
   focus: 'Our focus is to deliver the best product at the best price with timely service. To ensure customer satisfaction, we have established an after sales service backup in major cities in India as well as other countries.',
   motto: 'Providing Solutions for Better Printing and Packaging is our motto. We ensure our clients benefit from our products by enhancing their existing systems thus improving productivity and saving costs.',
   values: ['Quality', 'Accuracy', 'Safety', 'Reliance'],
@@ -38,7 +38,7 @@ const ABOUT = {
     ['Low-cost spares', 'Spares used in our machines are non-proprietary, hence making them cost effective.'],
     ['Service network', 'Our service network is accessible all over India.']
   ],
-  presence: 'We are celebrating 50 years of excellence in the printing and packaging industry. Our vast experience in the domestic as well as international market makes Arshad Electronics Pvt. Ltd. one of the leading solution providers in the printing as well as packaging industry.',
+  presence: 'We are celebrating 55 years of excellence in the printing and packaging industry. Our vast experience in the domestic as well as international market makes Arshad Electronics Pvt. Ltd. one of the leading solution providers in the printing as well as packaging industry.',
   numbers: [[15000, '+', 'installations worldwide'], [1000, '+', 'exports'], [35, '+', 'countries'], [4, '', 'service centres']],
   centres: ['Mumbai', 'Ahmedabad', 'Hyderabad', 'Delhi']
 };

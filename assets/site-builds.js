@@ -161,7 +161,7 @@ const aurae = {
       <p>Its PLC controlled safety interlocks work through a touch screen HMI, and its enclosure and water tank are stainless steel 304.</p>
       <p>Options include a slat chain conveyor and pneumatic rejection of any bottle that arrives without a foil.</p></div></div></section>
     
-    <section class="p-sec"><div class="p-wrap p-grid2"><div><h2 class="p-h2 rv">The ledger</h2>${U.specTable('aurae3')}</div><div><h2 class="p-h2 rv">Inside the Aurae 3</h2><div style="margin-top:22px">${U.list(D.P.aurae3.feats.concat(D.P.aurae3.safety))}</div></div></div></section>
+    <section class="p-sec"><div class="p-wrap p-grid2"><div><h2 class="p-h2 rv">Specifications</h2>${U.specTable('aurae3')}</div><div><h2 class="p-h2 rv">Inside the Aurae 3</h2><div style="margin-top:22px">${U.list(D.P.aurae3.feats.concat(D.P.aurae3.safety))}</div></div></div></section>
     <section class="p-sec"><div class="p-wrap"><p class="p-kick">Sealed with ICS</p><div class="au-inds">${D.sealing.industries.map(n => `<span>${esc(n)}</span>`).join('')}</div></div></section>
     <section class="p-sec" data-d3eb="The machine" data-d3h="What comes with an Aurae 3"><div class="p-wrap">${window.D3 ? D3.auParts() : ''}</div></section>
     ${U.faq(D.faq.sealing, 'Frequently asked questions')}${U.enquiry({ products: ['aurae3', 'brezo3', 'brezo2'], title: 'Talk to us about Aurae', fields: [['cap', 'Cap diameter', 'e.g. 110 mm'], ['speed', 'Line speed', 'e.g. 80 ft/min'], ['cont', 'Container', 'e.g. wide-mouth PP jar'], ['water', 'Chilled water on site?', 'Yes / no']] })}${U.footer()}`;
@@ -212,7 +212,7 @@ const films = {
         <div class="bz-res fm-res" id="fmCards" aria-live="polite"></div></div></div></section>
     <section class="p-sec fm-detail" id="series"><div class="p-wrap"><div class="p-grid2">
       <div><div class="p-stage" id="fmStage"><canvas aria-label="3D model of the selected series. Drag to turn."></canvas><div class="p-ov"><div class="p-sbar t"><button class="p-sbtn acc" type="button" data-run aria-pressed="true">Corona on</button></div><span class="p-cap" id="fmCap"></span></div></div>
-        <div class="p-card" style="padding:16px 18px;margin-top:14px"><div class="p-note">Safety and interlocks</div><div id="fmSafe" style="margin-top:10px"></div></div></div>
+        <div id="fmSafe" hidden></div></div>
       <div><p class="p-kick" id="fmKick"></p><h2 class="p-h2" id="fmName"></h2><p id="fmDesc" style="color:var(--muted)"></p><div id="fmSpec"></div><div id="fmVar" style="margin-top:18px"></div><h3 class="p-h3" style="margin-top:26px">Built with</h3><div id="fmFeat"></div></div></div></div></section>
     <section class="p-sec" id="how"><div class="p-wrap"><h2 class="p-h2 rv">How corona treatment works</h2><p class="p-sub">${esc(D.corona.what)}</p>
       <div class="fm-sys">${D.corona.system.map(s => `<div class="rv"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
@@ -306,8 +306,8 @@ const woven = {
     <section class="p-sec wv-lump"><div class="p-wrap p-grid2"><div><h2 class="p-h2 rv">A lump won’t break the electrode</h2><p class="p-sub">Woven fabric carries knots and joins. The pre-lump sensor sees them coming and lifts the electrode clear, then brings it back.</p>
         <div class="p-actions"><button class="p-btn acc sm" type="button" id="wvSend">Send a lump</button><button class="p-btn sm" type="button" id="wvAuto" aria-pressed="true">Automatic</button></div><p class="p-note" id="wvState" aria-live="polite" style="margin-top:12px">Running · electrode down</p></div>
       <canvas id="wvLump" aria-label="Side view: fabric running under the electrode, sensor ahead of it"></canvas></div></section>
-    <section class="p-sec"><div class="p-wrap p-grid2"><div><h2 class="p-h2 rv">Parts list</h2><div class="p-spec"><table class="wv-parts"><tbody>${[['Generator', 'IGBT, sized to your fabric, width and speed'], ['HV transformer', 'Oil-cooled'], ['Electrode assembly', 'Pneumatic, fin type, micro gap adjustment'], ['Treater rollers', 'Dynamically balanced aluminium, dielectric sleeve'], ['Guide rollers', 'Entry and exit'], ['Pre-lump sensor', 'Protects the electrodes'], ['Ozone extraction', 'Draws ozone away from the operator']].map((x, i) => `<tr><td class="mono">${String(i + 1).padStart(2, '0')}</td><th scope="row">${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table></div></div>
-      <div><h2 class="p-h2 rv">Specification</h2>${U.specTable('ws')}<h3 class="p-h3" style="margin-top:26px">Safety and interlocks</h3>${U.safety(D.P.ws.safety)}</div></div></section>
+    <section class="p-sec"><div class="p-wrap p-grid2"><div><h2 class="p-h2 rv">Specification</h2>${U.specTable('ws')}</div>
+      <div><h2 class="p-h2 rv">Safety and interlocks</h2>${U.safety(D.P.ws.safety)}</div></div></section>
     
     ${U.faq(D.faq.corona)}${U.enquiry({ products: ['ws'], fields: [['width', 'Fabric width', 'e.g. 3200 mm'], ['speed', 'Line speed', 'e.g. 150 m/min'], ['material', 'Fabric', 'e.g. PP woven, 60 gsm'], ['sides', 'Sides treated', 'One or both']] })}${U.footer()}`;
   },
@@ -373,14 +373,14 @@ const woven = {
 const objects = {
   id: 'objects', t: 'Cables', vert: 'ACT · ACT CBL', img: 'act/cbl.webp', style: 'soft',
   notes: { layout: 'Tabs over one stage: flat parts, pipes and cables share the hero', style: 'Soft depth: large radius, floating cards, soft shadows', motion: ['Cards float on hover', 'Parts ride the conveyor under the head', 'Ink-jet print sweeps across the cable'],
-    assets: ['Live 3D FTS-3D with parts or a pipe running under the electrode', 'Cable demo: treated vs untreated ink-jet print', 'Print test that shows beading vs crisp marks'],
+    assets: ['Live 3D ACT-3D with parts or a pipe running under the electrode', 'Cable demo: treated vs untreated ink-jet print', 'Print test that shows beading vs crisp marks'],
     qol: ['3D and CBL specs as tabs', 'Units, copy, save, shortlist', 'Enquiry with object size'] },
   render(){
     return `${U.mini('ACT CBL', 'Corona treaters for cables', 'cbl')}${U.nav('films')}${U.crumbs(['Home', 'ACT corona treaters', 'Cables'])}
     <div class="p-wrap"><section class="ob-hero" data-hero><p class="p-kick">ACT · Cables</p><h1 class="p-h1">${U.splitWords('Corona treaters for cables')}</h1>
       <p class="p-lede">The ACT CBL system is used for treatment on cables prior to ink-jet printing. It consists of the generator, an oil-cooled high voltage transformer, an electrode assembly and an ozone extraction system.</p>
       <div class="ob-tabs" role="tablist" aria-label="What you treat" hidden><button type="button" role="tab" data-k="cable" aria-selected="true">Cables</button></div>
-      <div class="p-stage ob-stage"><canvas class="c3" aria-label="3D model of the FTS-3D treater with parts on a conveyor. Drag to turn."></canvas><canvas class="flat" aria-label="Cable running through the treater and an ink-jet printer"></canvas><div class="p-ov"><div class="p-sbar t"><button class="p-sbtn acc" type="button" data-tr aria-pressed="true">Treater on</button></div><span class="p-cap" id="obCap">Conveyor and parts are drawn for illustration</span></div></div></section></div>
+      <div class="p-stage ob-stage"><canvas class="c3" aria-label="3D model of the ACT-3D treater with parts on a conveyor. Drag to turn."></canvas><canvas class="flat" aria-label="Cable running through the treater and an ink-jet printer"></canvas><div class="p-ov"><div class="p-sbar t"><button class="p-sbtn acc" type="button" data-tr aria-pressed="true">Treater on</button></div><span class="p-cap" id="obCap">Conveyor and parts are drawn for illustration</span></div></div></section></div>
     <section class="p-sec"><div class="p-wrap p-grid2"><div><h2 class="p-h2 rv">Why treat before printing</h2><p class="p-sub">Untreated plastic has low surface energy: ink pulls into beads and rubs off. After corona treatment the same print lies flat and holds.</p><div class="ob-print"><canvas id="obPrint" aria-label="Print test: beaded ink on untreated plastic, crisp print on treated plastic"></canvas></div></div>
       <div><h2 class="p-h2 rv">What it handles</h2><div class="p-grid2" style="gap:12px">${[['CBL series', 'Used for treatment on cables prior to ink-jet printing'], ['Interlock', 'PLC based safety interlock system']].map(x => `<div class="p-card ob-float" style="padding:18px"><b>${esc(x[0])}</b><p class="p-note" style="margin:6px 0 0">${esc(x[1])}</p></div>`).join('')}</div></div></div></section>
     <section class="p-sec"><div class="p-wrap"><h2 class="p-h2 rv">Specifications</h2><div class="p-chips" style="margin-bottom:14px" role="tablist"><button class="p-chip" type="button" data-spec="cbl" aria-pressed="true">ACT CBL · cables</button></div>
