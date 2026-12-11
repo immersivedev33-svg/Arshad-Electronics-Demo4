@@ -11,7 +11,7 @@ const T = {
     doorsQ: 'Our products',
     F: ['Corona Treaters', 'Surface Treatment, Guaranteed.'],
     S: ['Induction Cap Sealers', 'Sealing consistently, since 1994.'],
-    I: ['Static Eliminators', 'Simco-Ion static eliminators, from an authorised Simco-Ion distributor in India.'],
+    I: ['Static Eliminators', 'Authorised distributor of Simco-Ion in India.'],
     Pl: ['Plasma Treaters', 'Plasmaright plasma treaters.'],
     storyEb: 'What we do',
     storyH: 'Celebrating 55 years of excellence',
@@ -70,8 +70,8 @@ const BRANDS = [
     products: ['mnl', 'mnlaba', 'mml', 'mmlibc', 'cmbr', 'ncf', 'ws', 'cbl'] },
   { k: 'S', name: 'ICS', ac: 'S', vis: 'induction', photo: 'img/jars-hero.jpg', photoLbl: 'Jars under the sealing head', cut: 'img/cut-fluxosealer--brezo--2.webp', m3: 'brezo-2',
     subs: ['Brezo series', 'Aurae series'],
-    list: [['Brezo 1', 'Online, compact'], ['Brezo 2', 'Online, high speed'], ['Brezo 3C SS', 'Online, stainless'], ['Aurae 3', 'Heavy duty, water cooled']],
-    specs: ['20–120 mm caps', 'up to 80 ft/min', 'air or water cooled'],
+    list: [['Brezo A', 'Online, compact'], ['Brezo 2', 'Online, high speed'], ['Brezo 3C SS', 'Online, stainless'], ['Aurae 3', 'Heavy duty, water cooled']],
+    specs: ['20–150 mm caps', 'up to 120 ft/min', 'air or water cooled'],
     ind: ['Edible oil', 'Lubricants', 'Pharma', 'Foods', 'Dairy', 'FMCG products', 'Adhesives'],
     how: ['Filled & capped', 'Coil field', 'Foil heats', 'Sealed rim'],
     products: ['brezoa', 'brezo2', 'brezo3', 'aurae3'] },
@@ -79,7 +79,7 @@ const BRANDS = [
     subs: ['IQ Power', 'IQ Easy'],
     list: [['IQ Power', 'Static neutralising system'], ['IQ Easy', 'Static neutralising bar']],
     specs: ['Authorised distributor', 'plastics & packaging'],
-    ind: ['Blown films', 'Cast films', 'Cables', 'Woven fabric', 'Labels', 'Conductive films'],
+    ind: ['Film extrusion', 'Laminating', 'Labelling', 'Thermoforming', 'Injection moulding', 'Package printing'],
     how: ['Charged web', 'Ion bar', 'Neutral web'],
     products: [] },
   { k: 'Pl', name: 'Plasmaright', ac: 'P', vis: 'plasma', photo: null, photoLbl: 'Drawn visual, photos to come', cut: null, ext: 'https://plasmaright.com/',
@@ -100,7 +100,7 @@ const FINDER = {
     ['Woven fabric', ['ws'], 'ACT-WS, up to 5100 mm wide with a pre-lump sensor.'],
     ['Cables', ['cbl'], 'ACT CBL, for cables before ink-jet printing.'] ] },
   S: { q: 'Applications', a: [
-    ['Online, compact line', ['brezoa'], 'Brezo 1, compact, runs in ambient temperatures up to 45 °C.'],
+    ['Online, compact line', ['brezoa'], 'Brezo A, compact, runs in ambient temperatures up to 45 °C.'],
     ['Online, high speed', ['brezo2', 'brezo3'], 'Brezo 2, or Brezo 3C SS for continuous filling and capping lines.'],
     ['Wide mouths, special caps, non-stop', ['aurae3'], 'Aurae 3, water cooled, heavy duty.'] ] },
   I: { q: 'Applications', a: [
@@ -265,5 +265,37 @@ const KIT = {
   issues: ['No product picture near the top; the page opens on text.', '"10,000" appears twice with two meanings (installations and square feet).', 'Installations and countries are stated in three places.', 'Headings are questions in mixed caps ("WHAT WE DO?").', 'Plasmaright is in the menu but missing from the three services.', 'No way to tell which product fits before contacting.']
 };
 
-return { P, T, BRANDS, FINDER, INDUSTRIES, CLIENTS, LOGO, PARTNERS, STORY, LOOKS, FONTS, SECTIONS, BGS, BASE, PRESETS, IDEAS, KIT };
+const ICS_CLIENTS = [["Adani Wilmar", 'S', 'Packaging'], ["Ajanta Pharma", 'S', 'Packaging'], ["Alembic", 'S', 'Packaging'], ["Areej", 'S', 'Packaging'], ["Atul", 'S', 'Packaging'], ["Bajaj Foods", 'S', 'Packaging'], ["Bayer Crop Science", 'S', 'Packaging'], ["Cargill Foods", 'S', 'Packaging'], ["Castrol India", 'S', 'Packaging'], ["Dow Agro Science", 'S', 'Packaging'], ["Gharda Chemicals", 'S', 'Packaging'], ["Hetero Lab", 'S', 'Packaging'], ["Hexagon Nutrition", 'S', 'Packaging'], ["Intas Pharmaceuticals", 'S', 'Packaging'], ["Malas", 'S', 'Packaging'], ["Mapro", 'S', 'Packaging'], ["Marico", 'S', 'Packaging'], ["Meghmani Organics", 'S', 'Packaging'], ["Mother Dairy", 'S', 'Packaging'], ["NK Proteins", 'S', 'Packaging'], ["Pidilite", 'S', 'Packaging'], ["Plethico Pharmaceuticals", 'S', 'Packaging'], ["Rallis India", 'S', 'Packaging'], ["Tide Water Oil (Veedol)", 'S', 'Packaging'], ["Vimal Pesticides", 'S', 'Packaging'], ["Vimal Oil & Food", 'S', 'Packaging'], ["Zydus Cadila", 'S', 'Packaging'], ["Indian Oil", 'S', 'Packaging'], ["Hindustan Petroleum", 'S', 'Packaging'], ["Bharat Petroleum", 'S', 'Packaging']];
+LOGO["Adani Wilmar"] = LOGO["Adani Wilmar"] || "Adani_Wilmar_Logo";
+LOGO["Ajanta Pharma"] = LOGO["Ajanta Pharma"] || "Ajanta_Pharma_Logo";
+LOGO["Alembic"] = LOGO["Alembic"] || "Alembic_Logo";
+LOGO["Areej"] = LOGO["Areej"] || "Areej_Logo";
+LOGO["Atul"] = LOGO["Atul"] || "Atul_Logo";
+LOGO["Bajaj Foods"] = LOGO["Bajaj Foods"] || "Bajaj_foods_Logo";
+LOGO["Bayer Crop Science"] = LOGO["Bayer Crop Science"] || "Bayer_Crop_Science_Logo";
+LOGO["Cargill Foods"] = LOGO["Cargill Foods"] || "Cargill_Logo";
+LOGO["Castrol India"] = LOGO["Castrol India"] || "Castrol_Logo";
+LOGO["Dow Agro Science"] = LOGO["Dow Agro Science"] || "Dow_Agro_Science_Logo";
+LOGO["Gharda Chemicals"] = LOGO["Gharda Chemicals"] || "Gharda_Chemicals_Logo";
+LOGO["Hetero Lab"] = LOGO["Hetero Lab"] || "Hetero_Lab_Logo";
+LOGO["Hexagon Nutrition"] = LOGO["Hexagon Nutrition"] || "Hexagon_Nutrition_Logo";
+LOGO["Intas Pharmaceuticals"] = LOGO["Intas Pharmaceuticals"] || "Intas_Pharmaceuticals_Logo";
+LOGO["Malas"] = LOGO["Malas"] || "Malas_Logo";
+LOGO["Mapro"] = LOGO["Mapro"] || "Mapro_Logo";
+LOGO["Marico"] = LOGO["Marico"] || "Marico_Logo";
+LOGO["Meghmani Organics"] = LOGO["Meghmani Organics"] || "Meghmani_Organics_Logo";
+LOGO["Mother Dairy"] = LOGO["Mother Dairy"] || "Mother_Dairy_Logo";
+LOGO["NK Proteins"] = LOGO["NK Proteins"] || "NK_Proteins_Logo";
+LOGO["Pidilite"] = LOGO["Pidilite"] || "Pidilite_Logo";
+LOGO["Plethico Pharmaceuticals"] = LOGO["Plethico Pharmaceuticals"] || "Plethico_Pharmaceuticals_Logo";
+LOGO["Rallis India"] = LOGO["Rallis India"] || "Rallis_India_Logo";
+LOGO["Tide Water Oil (Veedol)"] = LOGO["Tide Water Oil (Veedol)"] || "Tide_Water_Oil_Veedol_Logo";
+LOGO["Vimal Pesticides"] = LOGO["Vimal Pesticides"] || "Vimal_Crop_Care_Logo";
+LOGO["Vimal Oil & Food"] = LOGO["Vimal Oil & Food"] || "Vimal_Oil__Food_Logo";
+LOGO["Zydus Cadila"] = LOGO["Zydus Cadila"] || "Zydus_Cadila_Logo";
+LOGO["Indian Oil"] = LOGO["Indian Oil"] || "Indian_Oil_Logo";
+LOGO["Hindustan Petroleum"] = LOGO["Hindustan Petroleum"] || "Hindustan_Petroleum_Logo";
+LOGO["Bharat Petroleum"] = LOGO["Bharat Petroleum"] || "Bharat_Petroleum_Logo";
+
+return { P, T, BRANDS, FINDER, INDUSTRIES, CLIENTS, ICS_CLIENTS, LOGO, PARTNERS, STORY, LOOKS, FONTS, SECTIONS, BGS, BASE, PRESETS, IDEAS, KIT };
 })();

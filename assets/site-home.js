@@ -57,7 +57,7 @@ function finderHTML(k, sel){
     ${r ? `<div class="res" aria-live="polite"><span>${esc(r[2])}</span><div class="acts">${r[1].length ? `<button class="linkb" data-add="${r[1].join(',')}">Add ${r[1].map(id => D.P[id].name).join(' / ')} to enquiry</button>` : `<button class="linkb" data-add="simco:${k}:${i18(r[0])}">Add Simco-Ion (${esc(r[0].toLowerCase())}) to enquiry</button>`}${X.drawer && brand(k).products.length ? `<button class="linkb" data-drawer="${k}">See all ${esc(brand(k).name)}</button>` : ''}</div></div>` : ''}</div>`;
 }
 const i18 = s => s.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
-const FULLN = { F: 'Arshad Corona Treater', S: 'Induction Cap Sealer by Arshad' };
+const FULLN = {};
 function door(b){
   const [name, desc] = tx(b.k);
   const go = b.ext ? `<a class="go" href="${b.ext}" target="_blank" rel="noopener">Visit plasmaright.com ${ic('ext')}</a>`.replace('<svg class=""', '<svg style="width:14px;height:14px"') : `<span class="go">Explore ${esc(b.name)} <span class="arrow">→</span></span>`;
@@ -102,7 +102,7 @@ function story(){
     ];
     const steps = [
       ['1971', 'Founded in Mumbai', 'Built on solid fundamentals of the late Mr. A G Moolji, Arshad Electronics carries his legacy of precision and quality.', 'Quality only happens when you care enough to do your best.', true],
-      ['What we do', 'Corona treaters, cap sealers and static solutions', 'ACT corona discharge treaters achieve better bonding for long-lasting printability and lamination. ICS induction cap sealers keep your product fresh, safe and secure.', 'Alongside them we offer Simco-Ion static solutions. We provide the best solutions for printing and packaging.'],
+      ['What we do', 'Corona treaters, cap sealers, static control solutions and plasma treaters', 'ACT corona discharge treaters achieve better bonding for long-lasting printability and lamination. ICS induction cap sealers keep your product fresh, safe and secure.', 'Alongside them we offer Simco-Ion static control solutions and PlasmaRight plasma treaters for textiles and grains.'],
       ['Made here', 'Designed and built in-house', 'Our manufacturing plant consists of 10,000 sq feet of production area, with dedicated areas for R&D as well as wiring and assembly.', 'In-house manufacturing gives us greater power over quality assurance and build times, and a well documented quality control process ensures the best possible final product.'],
       ['55 years', 'Fifty-five years of excellence', 'We are a quality driven company with fast and reliable service, celebrating 55 years of excellence in corona surface treaters and induction cap sealers.', 'Our easy to use systems ensure that you get the best user experience with our machines.'],
       ['Today', 'Running worldwide', 'Our presence is spread worldwide: we have over 15,000 successful installations, both local and international, in more than 35 countries.', 'Our customer service department is available to you at all times, and our highly qualified service engineers provide support on a global scale.']
@@ -146,7 +146,7 @@ const lgi = (n, extra = '') => { const f = H.LOGO[n]; return X.logos && f ? `<di
 function clients(){
   const v = X.cli, F = H.CLIENTS.filter(c => c[1] === 'F'), Sx = H.CLIENTS.filter(c => c[1] === 'S');
   let body;
-  if (v === 'b'){ const half = Math.ceil(H.CLIENTS.length / 2), r1 = H.CLIENTS.slice(0, half), r2 = H.CLIENTS.slice(half); const row = (r, rev) => `<div class="tr${rev ? ' rev' : ''}">${[...r, ...r].map(c => lgi(c[0])).join('')}</div>`; body = `<div class="mq rv">${row(r1)}${row(r2, 1)}</div>`; }
+  if (v === 'b'){ const half = Math.ceil(H.CLIENTS.length / 2), r1 = H.ICS_CLIENTS ? H.CLIENTS : H.CLIENTS.slice(0, half), r2 = H.ICS_CLIENTS || H.CLIENTS.slice(half); /* 11 Dec: ACT row on top, ICS row below */ const row = (r, rev) => `<div class="tr${rev ? ' rev' : ''}">${[...r, ...r].map(c => lgi(c[0])).join('')}</div>`; body = `<div class="mq rv">${row(r1)}${row(r2, 1)}</div>`; }
   else if (v === 'c'){ const secs = ['All', ...new Set(H.CLIENTS.map(c => c[2]))]; body = `<div class="rv"><div class="cl-f" role="group" aria-label="Filter clients">${secs.map((s, i) => `<button class="chip" data-cf="${esc(s)}" aria-pressed="${!i}">${esc(s)}</button>`).join('')}</div><div class="lg">${H.CLIENTS.map(c => lgi(c[0], `data-sector="${esc(c[2])}"`)).join('')}</div><p class="needs" style="margin-top:12px">Sector groups are ours, for the filter</p></div>`; }
   else body = `<div class="cl-split rv"><div class="cl-col ac-F"><h3><i class="acbar"></i>Corona treaters</h3><div class="lg">${F.map(c => lgi(c[0])).join('')}</div></div><div class="cl-col ac-S"><h3><i class="acbar"></i>Induction cap sealers</h3><div class="lg">${Sx.map(c => lgi(c[0])).join('')}</div></div></div>`;
   return `<section class="sec" id="s-cli" data-sec="Clients"><div class="wrap">${sh(tx('cliEb'), tx('cliH'))}${body}</div></section>`;

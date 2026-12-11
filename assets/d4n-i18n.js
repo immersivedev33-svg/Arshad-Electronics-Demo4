@@ -28,6 +28,33 @@
     'Sealing consistently, since {0}.': ['Sellado constante desde {0}.', 'Стабильная запайка с {0} года.'],
     '· Arshad Corona Treater': ['· Arshad Corona Treater', '· Arshad Corona Treater'],
     '· Induction Cap Sealer by Arshad': ['· Induction Cap Sealer by Arshad', '· Induction Cap Sealer by Arshad'],
+    // 11 Dec (Zaid, 10 Dec): homepage cards and "What we do", ACT hub, Brezo checker and compare, About timeline
+    'Authorised distributor of Simco-Ion in India.': ['Distribuidor autorizado de Simco-Ion en la India.', 'Официальный дистрибьютор Simco-Ion в Индии.'],
+    'Film extrusion · Laminating · Labelling · Thermoforming · Injection moulding · Package printing':
+      ['Extrusión de película · Laminación · Etiquetado · Termoformado · Moldeo por inyección · Impresión de envases',
+       'Экструзия плёнки · Ламинирование · Этикетирование · Термоформование · Литьё под давлением · Печать на упаковке'],
+    'Corona treaters, cap sealers, static control solutions and plasma treaters':
+      ['Tratadores corona, selladoras de tapas, soluciones de control de estática y tratadores de plasma',
+       'Коронная обработка, запайка крышек, нейтрализация статики и плазменная обработка'],
+    'Alongside them we offer Simco-Ion static control solutions and PlasmaRight plasma treaters for textiles and grains.':
+      ['Junto a ellos ofrecemos soluciones de control de estática de Simco-Ion y tratadores de plasma PlasmaRight para textiles y granos.',
+       'Кроме того, мы предлагаем решения Simco-Ion для нейтрализации статики и плазменные установки PlasmaRight для текстиля и зерна.'],
+    'Choose an ACT series for your application': ['Elija una serie ACT para su aplicación', 'Выберите серию ACT для вашей задачи'],
+    'Keep your product fresh, safe and secure. From the compact Brezo A to the stainless Brezo {0}, every Brezo seals foil to the rim without touching the product.':
+      ['Mantenga su producto fresco, seguro y protegido. Desde la compacta Brezo A hasta la Brezo {0} de acero inoxidable, cada Brezo sella la lámina al borde sin tocar el producto.',
+       'Сохраните продукт свежим, безопасным и защищённым. От компактного Brezo A до Brezo {0} из нержавеющей стали — каждый Brezo запаивает фольгу на горлышке, не касаясь продукта.'],
+    'Brezo A photo': ['Foto de Brezo A', 'Фото Brezo A'],
+    'Production': ['Producción', 'Производительность'],
+    '{0} caps/min': ['{0} tapas/min', '{0} крышек/мин'],
+    'Production is the caps per minute each model seals. Arshad presets heating to your line speed and bottle.':
+      ['La producción son las tapas por minuto que sella cada modelo. Arshad preajusta el calentamiento según su velocidad de línea y su botella.',
+       'Производительность — сколько крышек в минуту запаивает каждая модель. Arshad заранее настраивает нагрев под скорость вашей линии и флакон.'],
+    'cap {0} mm fits {1}–{2} mm · up to {3} caps/min · {4}–{5} ft/min':
+      ['tapa de {0} mm dentro de {1}–{2} mm · hasta {3} tapas/min · {4}–{5} ft/min', 'крышка {0} мм входит в {1}–{2} мм · до {3} крышек/мин · {4}–{5} фут/мин'],
+    'cap range is {0}–{1} mm · up to {2} caps/min · {3}–{4} ft/min':
+      ['rango de tapas {0}–{1} mm · hasta {2} tapas/min · {3}–{4} ft/min', 'диапазон крышек {0}–{1} мм · до {2} крышек/мин · {3}–{4} фут/мин'],
+    'Aurae {0}, water cooled, {1}–{2} ft/min, necks up to {3} mm.': ['Aurae {0}, refrigerada por agua, {1}–{2} ft/min, cuellos de hasta {3} mm.', 'Aurae {0}, водяное охлаждение, {1}–{2} фут/мин, горловины до {3} мм.'],
+    'First PlasmaRight machine installed for textiles': ['Primera máquina PlasmaRight instalada para textiles', 'Первая установка PlasmaRight для текстиля'],
     // Help me choose
     'Industries we serve': ['Industrias que atendemos', 'Отрасли, которые мы обслуживаем'],
     'Plastic films': ['Películas plásticas', 'Пластиковые плёнки'],
@@ -127,7 +154,7 @@
   // "Step 2 of 3 · <choice>" and "Open <page> →" lines, made from the translated names
   const W1 = { 'Plastic films': 0, 'Woven fabric': 0, 'Cables and labels': 0, 'Textile': 0, 'Filled bottles or jars': ['Botellas o tarros llenos', 'Наполненные флаконы или банки'], 'Grains': ['Granos', 'Зерно'] };
   Object.keys(W1).forEach(k => { const v = W1[k] || T[k]; T['Step {0} of {1} · ' + k] = ['Paso {0} de {1} · ' + v[0], 'Шаг {0} из {1} · ' + v[1]]; });
-  const OPEN = { 'Blown / cast film': ['Película soplada / cast', 'Рукавная / поливная плёнка'], 'Woven fabric': T['Woven fabric'], 'Cables': T['Cables'], 'Brezo series': ['Serie Brezo', 'Серия Brezo'], 'Simco-Ion': ['Simco-Ion', 'Simco-Ion'] };
+  const OPEN = { 'Blown / cast film': ['Película soplada / cast', 'Рукавная / поливная плёнка'], 'Woven fabric': T['Woven fabric'], 'Cables': T['Cables'], 'Brezo series': ['Serie Brezo', 'Серия Brezo'], 'Aurae series': ['Serie Aurae', 'Серия Aurae'], 'Simco-Ion': ['Simco-Ion', 'Simco-Ion'] };
   Object.keys(OPEN).forEach(k => { T['Open ' + k + ' →'] = ['Abrir ' + OPEN[k][0] + ' →', 'Открыть: ' + OPEN[k][1] + ' →']; });
   const lists = [
     ['Blown films', 'Cast films', 'Cables', 'Woven fabric', 'Labels', 'Conductive films'],

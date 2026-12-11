@@ -1,7 +1,7 @@
 /* demo-4 changes (13 Nov 2026): the client's change list of 13 Nov.
    Plan and decisions: brainstorms/2026-11-13-client-changes-plan.md (+ the checks report and the user's picks).
    Loads after site-builds.js and before site.js, so the data below is in place before any page is drawn.
-   - cap sealers: Brezo 1, Brezo 2, Brezo 3 and Aurae 3 from the ICS brochure (ICS_Brochure_New_Final.pdf);
+   - cap sealers: Brezo A, Brezo 2, Brezo 3 and Aurae 3 from the ICS brochure (ICS_Brochure_New_Final.pdf);
      "Brezo 3" with "3C SS" as its variant line; old-site extras kept without a note; Brezo P as it was
    - sealer hub: the brochure's "What is induction cap sealing" with a 3-step drawing, merged applications and
      advantages, the bottle types, and the ICS signature row (logo + "Sealing consistently, since 1994.")
@@ -26,7 +26,7 @@ const PLC = ['No wad detector with bottle rejection system', 'Auto on / off syst
 const FEAT = ['Digital height position indicator with position lock', 'Adjustable height of sealing coil head: 0 – 350 mm', 'Castor PU wheels for easy movement of the machine', 'Levelling feet pads keep the machine level and secured to the floor', 'Touch screen control interface', 'Ambient operating temperature'];
 const TOUCH = 'Touch-screen PLC control';
 const lineDesc = (n, kind) => `The ${n} is a ${kind} online induction cap sealing machine used on a continuous production filling and capping line. It consists of an induction sealing head unit placed over the line conveyor.`;
-Object.assign(P.brezoa, { sub: 'Online, medium speed', desc: lineDesc('Brezo 1', 'medium speed air cooled'), cap: [20, 120], ftmin: 60, ftminLo: 40, sm: 'd3/brezoa-sm.webp',
+Object.assign(P.brezoa, { sub: 'Online, medium speed', desc: lineDesc('Brezo A', 'medium speed air cooled'), cap: [20, 120], ftmin: 60, ftminLo: 40, sm: 'd3/brezoa-sm.webp',
   spec: [['Type', 'Air cooled'], ['Input', INPUT], ['Sealing speed', '40 – 60 ft/min'], ['Neck diameter', '20 – 120 mm'], ['Head height', HEAD], ['MOC', 'MS powder-coated or SS 304 enclosure'], ['Max power', '1000 W'], ['Footprint', FOOT]],
   // the old site's options stay (C3), without a note
   variants: [['MS', 'powder-coated'], ['SS 304', 'stainless'], ['+ Conveyor', 'slat chain, optional'], ['+ Rejection', 'pneumatic no-foil rejection, optional']],
@@ -41,8 +41,8 @@ Object.assign(P.brezo3, { name: 'Brezo 3', sub: 'Stainless · online, high speed
     ['Conveyor', '1500 mm long, 850 ± 50 mm high, 150 mm Delrin slats, 0 – 50 ft/min, ¼ HP with VFD'], ['Conveyor footprint', '1500 × 400 × 900 mm']],
   variants: [['3C SS', 'stainless enclosure'], ['SS slat chain', 'instead of Delrin slats, optional']],
   feats: FEAT.slice(), safety: PLC.slice() });
-Object.assign(P.aurae3, { sub: 'Water cooled, high speed', desc: lineDesc('Aurae 3', 'water cooled high speed'), cap: [20, 150], ftmin: 80, touch: 1, sm: 'd3/aurae3-sm.webp',
-  spec: [['Type', 'Water cooled'], ['Input', INPUT], ['Sealing speed', '80 ft/min'], ['Neck diameter', '20 – 150 mm'], ['Head height', HEAD], ['MOC', 'SS 304 enclosure'], [TOUCH, 'Yes, with HMI'], ['Max power', '2000 W'], ['Footprint', '1000 × 1000 × 1500 mm (l × b × h)'], ['Cooling water', 'Demineralised'], ['Water tank MOC', 'SS 304']],
+Object.assign(P.aurae3, { sub: 'Water cooled, high speed', desc: lineDesc('Aurae 3', 'water cooled high speed'), cap: [20, 150], ftmin: 120, ftminLo: 80, touch: 1, sm: 'd3/aurae3-sm.webp',
+  spec: [['Type', 'Water cooled'], ['Input', INPUT], ['Sealing speed', '80 – 120 ft/min'], ['Neck diameter', '20 – 150 mm'], ['Head height', HEAD], ['MOC', 'SS 304 enclosure'], [TOUCH, 'Yes, with HMI'], ['Max power', '2000 W'], ['Footprint', '1000 × 1000 × 1500 mm (l × b × h)'], ['Cooling water', 'Demineralised'], ['Water tank MOC', 'SS 304']],
   variants: [['SS 304', 'stainless enclosure'], ['+ Conveyor', 'slat chain, optional'], ['+ Rejection', 'pneumatic no-foil rejection, optional']],
   feats: ['Cooling water type: demineralised', 'Water tank MOC'], safety: PLC.slice() });
 // Brezo P is not in the brochure and stays as it was; only its two empty rows take the shared names, so the comparison lines up
@@ -91,7 +91,7 @@ const PHOTOFIT = {};
 if (HD){
   const S = HD.BRANDS.find(b => b.k === 'S'), Pl = HD.BRANDS.find(b => b.k === 'Pl'), F = HD.BRANDS.find(b => b.k === 'F');
   // the homepage sealer panel: the Brezo page's "How the seal is made" photo (the user's pick, 13 Nov)
-  if (S){ S.photo = 'img/jars-hero.jpg'; S.photoLbl = 'Jars under the sealing head'; S.list = S.list.map(r => r[0] === 'Brezo 3C SS' ? ['Brezo 3', 'Online, high speed'] : r[0] === 'Brezo 1' ? ['Brezo 1', 'Online, medium speed'] : r[0] === 'Aurae 3' ? ['Aurae 3', 'Water cooled, high speed'] : r); S.specs = ['20–150 mm necks', 'up to 80 ft/min', 'air or water cooled']; }
+  if (S){ S.photo = 'img/jars-hero.jpg'; S.photoLbl = 'Jars under the sealing head'; S.list = S.list.map(r => r[0] === 'Brezo 3C SS' ? ['Brezo 3', 'Online, high speed'] : r[0] === 'Brezo A' ? ['Brezo A', 'Online, medium speed'] : r[0] === 'Aurae 3' ? ['Aurae 3', 'Water cooled, high speed'] : r); S.specs = ['20–150 mm necks', 'up to 80 ft/min', 'air or water cooled']; }
   if (F) F.cut = 'img/act/mnl.webp';
   // the homepage Simco-Ion panel: the IQ Power system photo (Options Lab pick S6, 15 Nov)
   const I = HD.BRANDS.find(b => b.k === 'I'); if (I){ I.photo = 'img/d3/iq-power-system.jpg'; I.photoLbl = 'Simco-Ion IQ Power system'; }
@@ -101,9 +101,9 @@ if (HD){
   ['cur', 'neu'].forEach(k => { if (HD.T && HD.T[k] && HD.T[k].Pl) HD.T[k].Pl = ['Plasma treaters', 'PlasmaRight plasma treaters for textiles and grains.']; });
   const fs = HD.FINDER && HD.FINDER.S;
   if (fs) fs.a = [
-    ['Online, medium speed', ['brezoa'], 'Brezo 1, 40–60 ft/min, runs in ambient temperatures up to 45 °C.'],
+    ['Online, medium speed', ['brezoa'], 'Brezo A, 40–60 ft/min, runs in ambient temperatures up to 45 °C.'],
     ['Online, high speed', ['brezo2', 'brezo3'], 'Brezo 2 at 40–60 ft/min, or Brezo 3 at 60–80 ft/min, both with touch-screen PLC control.'],
-    ['Wide mouths up to 150 mm, water cooled', ['aurae3'], 'Aurae 3, water cooled, 80 ft/min, necks up to 150 mm.']];
+    ['Wide mouths up to 150 mm, water cooled', ['aurae3'], 'Aurae 3, water cooled, 80–120 ft/min, necks up to 150 mm.']];
   const par = (HD.PARTNERS || []).find(p => p[0] === 'Plasmaright'); if (par) par[0] = 'PlasmaRight';
 }
 // enquiry entries for the PlasmaRight page
@@ -136,7 +136,7 @@ function hubExtra(id, sec, SHd, apps){ // 4 Dec: one Applications section on the
 }
 const bottles = () => `<div class="d3-bottles rv"><span class="eb">Types of bottles</span><div class="chiprow">${HS.bottles.map(b => `<span>${esc(b)}</span>`).join('')}</div></div>`;
 // the series cards on the two family pages say what the series is (fix #3)
-const CARD = { brezo: 'Air cooled induction cap sealers: Brezo 1, Brezo 2 and Brezo 3.', aurae: 'Water cooled induction cap sealer: Aurae 3.' };
+const CARD = { brezo: 'Air cooled induction cap sealers: Brezo A, Brezo 2 and Brezo 3.', aurae: 'Water cooled induction cap sealer: Aurae 3.' };
 
 /* ---------- 5b · Options Lab picks (15 Nov) ---------- */
 // Aurae page, A1: "What comes with an Aurae 3" replaces "More about Aurae series" (the motto quote and the client marquee).
@@ -428,7 +428,7 @@ const TR = {
   'Water cooled, high speed': ['Refrigerado por agua, alta velocidad', 'Водяное охлаждение, высокая скорость'],
   '3C SS · online, high speed': ['3C SS · en línea, alta velocidad', '3C SS · поточный, высокая скорость'],
   'Brezo 3': ['Brezo 3', 'Brezo 3'],
-  'The Brezo 1 is a medium speed air cooled online induction cap sealing machine used on a continuous production filling and capping line. It consists of an induction sealing head unit placed over the line conveyor.': ['La Brezo 1 es una selladora de tapas por inducción en línea, refrigerada por aire y de velocidad media, para líneas continuas de llenado y tapado. Consiste en un cabezal de sellado por inducción situado sobre el transportador de la línea.', 'Brezo 1 — поточная индукционная машина для запайки крышек с воздушным охлаждением, средней скорости, для непрерывных линий розлива и укупорки. Индукционная запаечная головка установлена над конвейером линии.'],
+  'The Brezo A is a medium speed air cooled online induction cap sealing machine used on a continuous production filling and capping line. It consists of an induction sealing head unit placed over the line conveyor.': ['La Brezo A es una selladora de tapas por inducción en línea, refrigerada por aire y de velocidad media, para líneas continuas de llenado y tapado. Consiste en un cabezal de sellado por inducción situado sobre el transportador de la línea.', 'Brezo A — поточная индукционная машина для запайки крышек с воздушным охлаждением, средней скорости, для непрерывных линий розлива и укупорки. Индукционная запаечная головка установлена над конвейером линии.'],
   'The Brezo 2 is a high speed air cooled online induction cap sealing machine used on a continuous production filling and capping line. It consists of an induction sealing head unit placed over the line conveyor.': ['La Brezo 2 es una selladora de tapas por inducción en línea, refrigerada por aire y de alta velocidad, para líneas continuas de llenado y tapado. Consiste en un cabezal de sellado por inducción situado sobre el transportador de la línea.', 'Brezo 2 — поточная высокоскоростная индукционная машина для запайки крышек с воздушным охлаждением для непрерывных линий розлива и укупорки. Индукционная запаечная головка установлена над конвейером линии.'],
   'The Brezo 3 is a high-speed air cooled online induction cap sealing machine used on a continuous production filling and capping line. It consists of an induction sealing head unit placed over the line conveyor.': ['La Brezo 3 es una selladora de tapas por inducción en línea, refrigerada por aire y de alta velocidad, para líneas continuas de llenado y tapado. Consiste en un cabezal de sellado por inducción situado sobre el transportador de la línea.', 'Brezo 3 — поточная высокоскоростная индукционная машина для запайки крышек с воздушным охлаждением для непрерывных линий розлива и укупорки. Индукционная запаечная головка установлена над конвейером линии.'],
   'The Aurae 3 is a water cooled high speed online induction cap sealing machine used on a continuous production filling and capping line. It consists of an induction sealing head unit placed over the line conveyor.': ['La Aurae 3 es una selladora de tapas por inducción en línea, refrigerada por agua y de alta velocidad, para líneas continuas de llenado y tapado. Consiste en un cabezal de sellado por inducción situado sobre el transportador de la línea.', 'Aurae 3 — поточная высокоскоростная индукционная машина для запайки крышек с водяным охлаждением для непрерывных линий розлива и укупорки. Индукционная запаечная головка установлена над конвейером линии.'],
@@ -474,13 +474,13 @@ const TR = {
   'The field heats the foil and melts its coating': ['El campo calienta la lámina y funde su recubrimiento', 'Поле нагревает фольгу и плавит её покрытие'],
   'The coating fuses on the bottle mouth: sealed': ['El recubrimiento se funde con la boca de la botella: sellada', 'Покрытие сплавляется с горловиной: запаяно'],
   'Sealing consistently, since 1994.': ['Sellando con constancia desde 1994.', 'Надёжная запайка с 1994 года.'],
-  'Air cooled induction cap sealers: Brezo 1, Brezo 2 and Brezo 3.': ['Selladoras de tapas por inducción refrigeradas por aire: Brezo 1, Brezo 2 y Brezo 3.', 'Индукционные запайщики с воздушным охлаждением: Brezo 1, Brezo 2 и Brezo 3.'],
+  'Air cooled induction cap sealers: Brezo A, Brezo 2 and Brezo 3.': ['Selladoras de tapas por inducción refrigeradas por aire: Brezo A, Brezo 2 y Brezo 3.', 'Индукционные запайщики с воздушным охлаждением: Brezo A, Brezo 2 и Brezo 3.'],
   'Water cooled induction cap sealer: Aurae 3.': ['Selladora de tapas por inducción refrigerada por agua: Aurae 3.', 'Индукционный запайщик с водяным охлаждением: Aurae 3.'],
   'Online, medium speed · ': ['En línea, velocidad media · ', 'Поточный, средняя скорость · '],
   '{0}–{1} mm necks': ['cuellos de {0}–{1} mm', 'горловины {0}–{1} мм'],
   'Online, medium speed': ['En línea, velocidad media', 'Поточный, средняя скорость'],
   'Wide mouths up to {0} mm, water cooled': ['Bocas anchas de hasta {0} mm, refrigerada por agua', 'Широкие горловины до {0} мм, водяное охлаждение'],
-  'Brezo 1, {0}–{1} ft/min, runs in ambient temperatures up to {2} °C.': ['Brezo 1, {0}–{1} ft/min, funciona a temperaturas ambiente de hasta {2} °C.', 'Brezo 1, {0}–{1} фут/мин, работает при температуре окружающей среды до {2} °C.'],
+  'Brezo A, {0}–{1} ft/min, runs in ambient temperatures up to {2} °C.': ['Brezo A, {0}–{1} ft/min, funciona a temperaturas ambiente de hasta {2} °C.', 'Brezo A, {0}–{1} фут/мин, работает при температуре окружающей среды до {2} °C.'],
   'Brezo {0} at {1}–{2} ft/min, or Brezo {3} at {4}–{5} ft/min, both with touch-screen PLC control.': ['Brezo {0} a {1}–{2} ft/min, o Brezo {3} a {4}–{5} ft/min, ambas con control PLC y pantalla táctil.', 'Brezo {0} на {1}–{2} фут/мин или Brezo {3} на {4}–{5} фут/мин, обе с ПЛК-управлением и сенсорным экраном.'],
   'Aurae {0}, water cooled, {1} ft/min, necks up to {2} mm.': ['Aurae {0}, refrigerada por agua, {1} ft/min, cuellos de hasta {2} mm.', 'Aurae {0}, водяное охлаждение, {1} фут/мин, горловины до {2} мм.'],
   'touch-screen PLC control': ['control PLC con pantalla táctil', 'ПЛК-управление с сенсорным экраном'],
@@ -592,7 +592,7 @@ const TR = {
   'Air cooled · {0} V AC, single phase, {1} Hz, {2} A': ['Refrigerado por aire · {0} V CA, monofásica, {1} Hz, {2} A', 'Воздушное охлаждение · {0} В перем. тока, одна фаза, {1} Гц, {2} А'],
   'Water cooled · {0} V AC, single phase, {1} Hz, {2} A': ['Refrigerado por agua · {0} V CA, monofásica, {1} Hz, {2} A', 'Водяное охлаждение · {0} В перем. тока, одна фаза, {1} Гц, {2} А'],
   'Aurae {0} · Water cooled, high speed': ['Aurae {0} · Refrigerada por agua, alta velocidad', 'Aurae {0} · Водяное охлаждение, высокая скорость'],
-  'Brezo 1 · Online, medium speed': ['Brezo 1 · En línea, velocidad media', 'Brezo 1 · Поточный, средняя скорость'],
+  'Brezo A · Online, medium speed': ['Brezo A · En línea, velocidad media', 'Brezo A · Поточный, средняя скорость'],
   'Brezo {0} · {1}C SS · online, high speed': ['Brezo {0} · {1}C SS · en línea, alta velocidad', 'Brezo {0} · {1}C SS · поточный, высокоскоростной'],
   'ICS · Online, medium speed': ['ICS · En línea, velocidad media', 'ICS · Поточный, средняя скорость'],
   'ICS · {0}C SS · online, high speed': ['ICS · {0}C SS · en línea, alta velocidad', 'ICS · {0}C SS · поточный, высокоскоростной'],

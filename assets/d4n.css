@@ -55,3 +55,11 @@
 /* 9 Dec: films page, Safety and interlocks box removed */
 #series.fm-detail .p-grid2:not(:has(.p-stage)){grid-template-columns:1fr}
 #series.fm-detail .p-grid2:not(:has(.p-stage)) > div:first-child{display:none}
+
+.lg-F .lgi{position:relative;aspect-ratio:3/2;height:auto;overflow:hidden;background:#FFFFFF;padding:0}
+.lg-F .lgi img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain}
+.lg-F .lgi.txt{padding:8px 10px}
+/* 11 Dec: films page, "Why ACT" on its own (Z8): two columns of reasons */
+.textra[data-sec="ACT"] .slot > .p-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 56px;max-width:980px;margin:6px 0 0}
+.textra[data-sec="ACT"] .slot > .p-list li{font-size:18px;line-height:1.5}
+@media (max-width:760px){.textra[data-sec="ACT"] .slot > .p-list{grid-template-columns:1fr}}

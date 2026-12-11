@@ -115,7 +115,7 @@ function seriesCards(ids, v){
   if (v === 'rail') return `<div class="srail" data-pin="${X.srail && motionEff() !== 'off' ? 1 : 0}"><div class="sticky"><div class="track">${ids.map(card).join('')}</div></div></div>`;
   return `<div class="series" data-v="${v}">${ids.map(card).join('')}</div>`;
 }
-function logoWall(fam){ const L = H.CLIENTS; /* 4 Dec: one client list on every page */ return `<div class="lg">${L.map(c => SH.lgi(c[0])).join('')}</div>`; }
+function logoWall(fam){ const L = fam === 'S' && H.ICS_CLIENTS ? H.ICS_CLIENTS : H.CLIENTS; /* 11 Dec: ICS hub has the live ICS page's list */ return `<div class="lg lg-${fam}">${L.map(c => SH.lgi(c[0])).join('')}</div>`; }
 function visCanvas(kind, photo, label){ return `<canvas data-vis="${kind}" data-photo="${X.photos && photo ? photo : ''}" aria-hidden="true"></canvas><span class="lbl">${esc(label)}</span>`; }
 
 /* ---------- pages ---------- */
@@ -132,7 +132,7 @@ function pgHub(id){
       <div class="txt" style="display:grid;gap:16px"><span class="eb" style="color:var(--fam)">${esc(Hb.brand)}</span><h1>${esc(Hb.h)}</h1><p class="lead">${esc(Hb.lede)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btnp" href="#h-series">See the series <span class="arrow">→</span></a>${pl('contact', 'Get a quote', 'class="btng"')}</div>${window.D3 ? D3.sig(id) : ''}</div>
       <div class="vis${id === 'fluxomatic' && window.ACT ? ' act-famvis' : ''}">${id === 'fluxomatic' && window.ACT ? ACT.family() : visCanvas(fx, photo, X.photos ? (fam === 'F' ? 'Corona discharge, real photo' : 'Jars under the sealing head') : 'Drawn visual')}</div></div></div></section>`;
   const intro = id === 'fluxomatic' && window.ACT ? sec('act-glowsec', 'h-intro', 'Overview', ACT.glow(SHd(Hb.brand, 'What is corona treatment?'), Hb.intro.map(p => `<p>${esc(p)}</p>`).join('') + (window.D3 ? D3.coronaResults() : ''))) : sec('', 'h-intro', 'Overview', `<div class="two"><div>${SHd(Hb.brand, fam === 'F' ? 'Better bonding for long-lasting printability' : 'What is induction cap sealing?')}</div><div class="prose rv">${Hb.intro.map(p => `<p>${esc(p)}</p>`).join('')}</div></div>${fam === 'S' && window.D3 ? D3.sealSteps() : ''}`);
-  const series = sec('', 'h-series', 'Series', `${SHd('Series', fam === 'F' ? 'Three ways to treat' : 'Air-cooled or water-cooled')}${seriesCards(Hb.series, X.hubSeries)}`);
+  const series = sec('', 'h-series', 'Series', `${SHd('Series', fam === 'F' ? 'Choose an ACT series for your application' : 'Air-cooled or water-cooled')}${seriesCards(Hb.series, X.hubSeries)}`);
   const apps = sec('band', 'h-apps', 'Applications', `${SHd('Applications', fam === 'F' ? 'Types of applications for corona treatment' : 'Types of applications for induction sealing')}<div class="chiprow rv">${Hb.apps.map(a => `<span>${esc(a)}</span>`).join('')}</div>`);
   const what = fam === 'F' ? sec('', 'h-what', Hb.whatTitle, SHd('Substrates', Hb.whatTitle, Hb.what) + matFinder()) : sec('', 'h-what', Hb.whatTitle, `<div class="two"><div>${SHd(fam === 'F' ? 'Substrates' : 'Advantages', Hb.whatTitle, Hb.what)}</div>${fam === 'F' ? `<div class="chiprow rv">${Hb.subs.map(a => `<span>${esc(a)}</span>`).join('')}</div>` : `<div class="adv rv">${Hb.advantages.map(a => `<div>${esc(a)}</div>`).join('')}</div>`}</div>${fam === 'S' && window.D3 && Hb.bottles ? D3.bottles() : ''}`);
   const cli = sec('', 'h-clients', 'Clients', `${SHd('Clients', 'Our esteemed clients')}${logoWall(fam)}`);
@@ -378,7 +378,7 @@ function photoStage(canvas){
 /* site photo machine view: arshadelectronics.com's own product photos for the page, on the stage's own ground.
    The photo follows the model the page would show in 3D (the page still asks A3 for it; we watch which one). */
 const SITEPH = {
-  brezo: { ph: [['brezo-3css', 'Brezo 3'], ['brezo-2', 'Brezo 2'], ['brezo-a', 'Brezo 1']] },
+  brezo: { ph: [['brezo-3css', 'Brezo 3'], ['brezo-2', 'Brezo 2'], ['brezo-a', 'Brezo A']] },
   aurae: { ph: [['aurae-3', 'Aurae 3']] },
   films: { dir: 'img/act/', ph: [['mnl-aba', 'ACT ABA'], ['mnl', 'ACT MNL'], ['cm-br', 'ACT CM/BR'], ['ncf', 'ACT NCF'], ['mml', 'ACT MML'], ['mml-ibc', 'ACT MML IBC'], ['lbl-cm', 'ACT LBL CM']] },
   woven: { ph: [['ws', 'ACT-WS']] },

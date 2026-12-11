@@ -55,7 +55,8 @@ const TIMELINE = [
   ['2016', 'High-speed air-cooled induction sealer'],
   ['2017', 'Plasma treater for the textile industry'],
   ['2018', '2500 mm corona treater for IBC blown film lines'],
-  ['2019', 'Corona treater for cables']
+  ['2019', 'Corona treater for cables'],
+  ['2025', 'First PlasmaRight machine installed for textiles']
 ];
 const TESTIMONIALS = [
   ['We are using your induction sealing machine since the last eight years and we are very satisfied with working of the machine in terms of quality, service and consistency.', 'Pravin Walecha', 'Bajaj Foods'],

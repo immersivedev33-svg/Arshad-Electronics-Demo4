@@ -94,7 +94,7 @@ P: {
     spec: [['Type', 'Air cooled'], ['Input', '230 V AC, 5 A, 50 Hz'], ['Output', '4 – 6 bottles/min'], ['Cap diameter', '28 – 83 mm'], ['Head height', '0 – 350 mm, adjustable'], ['MOC', 'Mild steel, powder-coated'], ['Power rating', null], ['Dimensions / weight', null]],
     variants: [['Hand-held', 'standard'], ['With stand', 'V-stop bottle centring guide, optional'], ['Foot pedal', 'manual sealing switch, optional']],
     feats: ['Digital height indicator with position lock', 'PU castor wheels', 'Levelling feet', 'Keypad control', 'Runs at ambient temperature'], safety: [] },
-  brezoa: { name: 'Brezo 1', sub: 'Online, compact', desc: 'Compact online sealer that runs in ambient temperatures up to 45 °C, with microprocessor control.', img: 'cut-fluxosealer--brezo--a.webp', m3: 'brezo-a', cool: 'Air', cap: [20, 120], ftmin: 30,
+  brezoa: { name: 'Brezo A', sub: 'Online, compact', desc: 'Compact online sealer that runs in ambient temperatures up to 45 °C, with microprocessor control.', img: 'cut-fluxosealer--brezo--a.webp', m3: 'brezo-a', cool: 'Air', cap: [20, 120], ftmin: 30,
     spec: [['Type', 'Air cooled'], ['Input', '230 V AC, 10 A, 50 Hz'], ['Line speed', '30 ft/min', 'flag'], ['Cap diameter', '20 – 120 mm'], ['MOC', 'MS powder-coated or SS 304'], ['Power rating', null], ['Dimensions / weight', null]],
     variants: [['MS', 'powder-coated'], ['SS 304', 'stainless'], ['+ Conveyor', 'slat chain, optional'], ['+ Rejection', 'pneumatic no-foil rejection, optional']],
     feats: ['No-foil detection', 'Easy line relocation', 'Plug and play'], safety: ['Microprocessor based safety interlock (optional)'] },

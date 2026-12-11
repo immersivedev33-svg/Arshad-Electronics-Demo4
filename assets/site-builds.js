@@ -41,7 +41,7 @@ const brezo = {
     return `${U.mini('Brezo series', 'Air-cooled induction cap sealers', 'brezo3')}${U.nav('brezo')}${U.crumbs(['Home', 'ICS induction cap sealers', 'Brezo series'])}
     <div class="p-wrap"><section class="bz-hero" data-hero>
       <div><p class="p-kick">ICS · Brezo series</p><h1 class="p-h1">${U.splitWords('Air-cooled induction cap sealers')}</h1>
-        <p class="p-lede">${esc(D.sealing.line)} From the compact Brezo 1 to the stainless Brezo 3, every Brezo seals foil to the rim without touching the product.</p>
+        <p class="p-lede">${esc(D.sealing.line)} From the compact Brezo A to the stainless Brezo 3, every Brezo seals foil to the rim without touching the product.</p>
         <div class="bz-ladder" role="tablist" aria-label="Brezo models">${BREZO.map(p => `<button type="button" role="tab" data-m="${p}" aria-selected="${p === 'brezo3'}"><b>${esc(D.P[p].name)}</b><span>${esc(D.P[p].sub)}</span></button>`).join('')}</div>
         <div id="bzFigs"></div>
         <div class="p-actions"><a class="p-btn acc" href="#enq">Get a quote</a><button class="p-btn" type="button" data-sl="brezo3" id="bzSl">☆ Shortlist</button><a class="p-btn" href="#check">Will it seal my container?</a></div></div>
@@ -59,8 +59,8 @@ const brezo = {
     <section class="p-sec" id="check"><div class="p-wrap"><h2 class="p-h2 rv">Will it seal my container?</h2><p class="p-sub">Three questions. The check uses the figures on this page and Arshad’s five factors for a good seal.</p>
       <div class="p-card bz-check"><div style="display:grid;gap:18px">
         <label class="p-field"><span>Container</span><select id="bzCont">${D.sealing.containers.map(c => `<option>${esc(c)}</option>`).join('')}<option value="x">Something else, or an uneven rim</option></select></label>
-        ${range('bzCap', 'Cap diameter', 10, 140, 1, 63, v => v + ' mm')}${range('bzGsm', 'Foil liner', 10, 50, 1, 25, v => v + ' gsm')}
-        <p class="p-note" style="margin:0">Speeds are the line speeds Arshad publishes for each model. Arshad presets heating to your line speed and bottle.</p></div>
+        ${range('bzCap', 'Cap diameter', 10, 140, 1, 63, v => v + ' mm')}${range('bzCpm', 'Production', 10, 120, 5, 30, v => v + ' caps/min')}
+        <p class="p-note" style="margin:0">Production is the caps per minute each model seals. Arshad presets heating to your line speed and bottle.</p></div>
         <div class="bz-res" id="bzRes" aria-live="polite"></div></div></div></section>
     <section class="p-sec" id="compare"><div class="p-wrap"><h2 class="p-h2 rv">Compare the range</h2><p class="p-sub">Brezo models side by side with the water-cooled Aurae 3. Units follow your setting above.</p>
       <div class="p-chips" style="margin-bottom:12px"><button class="p-chip" type="button" id="bzDiff" aria-pressed="false">Only differences</button></div><div class="cmp-wrap"><table class="cmp all" id="bzCmp"></table></div></div></section>
@@ -102,18 +102,19 @@ const brezo = {
     const iv = setInterval(tick, 1100); U.onClean(() => clearInterval(iv)); tick();
     // seal check
     const CM = ['brezoa', 'brezo2', 'brezo3', 'aurae3'];
-    const cap = bindRange(r, 'bzCap', v => v + ' mm', check), gsm = bindRange(r, 'bzGsm', v => v + ' gsm', check);
+    const CPM = { brezoa: 30, brezo2: 60, brezo3: 90, aurae3: 120 };
+    const CMP_OFF = ['Footprint', 'Conveyor', 'Conveyor footprint', 'Cooling water', 'Water tank MOC'];
+    const cap = bindRange(r, 'bzCap', v => v + ' mm', check), cpm = bindRange(r, 'bzCpm', v => v + ' caps/min', check);
     $('#bzCont', r).addEventListener('change', check);
     function check(){
-      const c = cap.v, gs = gsm.v, cont = $('#bzCont', r).value;
+      const c = cap.v, out = cpm.v, cont = $('#bzCont', r).value;
       const warn = [];
-      if (gs < 20 || gs > 35) warn.push(`Foil at ${gs} gsm is outside the 20–35 gsm Arshad recommends.`);
       if (cont === 'x') warn.push('Induction sealing needs a uniform, flat rim. Send Arshad a sample.');
       const rows = CM.map(pid => {
         const p = D.P[pid], capOk = c >= p.cap[0] && c <= p.cap[1];
         
-        const spOk = true, ok = capOk;
-        const why = [capOk ? `cap ${c} mm fits ${p.cap[0]}–${p.cap[1]} mm` : `cap range is ${p.cap[0]}–${p.cap[1]} mm`, p.bpm ? `${p.bpm[0]}–${p.bpm[1]} bottles/min, hand-held` : `${p.ftminLo ? p.ftminLo + '–' : ''}${p.ftmin} ft/min`, p.touch ? 'touch-screen PLC control' : ''].filter(Boolean).join(' · ');
+        const spOk = out <= CPM[pid], ok = capOk && spOk;
+        const why = [capOk ? `cap ${c} mm fits ${p.cap[0]}–${p.cap[1]} mm` : `cap range is ${p.cap[0]}–${p.cap[1]} mm`, `up to ${CPM[pid]} caps/min`, `${p.ftminLo ? p.ftminLo + '–' : ''}${p.ftmin} ft/min`].join(' · ');
         return { pid, ok, capOk, spOk, why };
       }).sort((a, b) => (b.ok - a.ok) || (b.capOk - a.capOk));
       $('#bzRes', r).innerHTML = (warn.length ? `<div class="p-note" style="padding:10px 12px;border:1px dashed var(--acc);border-radius:var(--r)">${warn.map(esc).join('<br>')}</div>` : '') +
@@ -132,8 +133,9 @@ const brezo = {
     $('#bzPeel', r).onclick = () => { tear.setAttribute('d', 'M118 134 l10 7 l8-7 l9 7 l7-7 l10 7 l8-7 v8 h-52z'); txt.textContent = 'Seal broken'; msg.textContent = 'A torn foil can’t be put back. The next person to open this pack will see it.'; }; }
     // compare
     function drawCmp(){
-      const labels = []; ['brezo3', 'aurae3', ...CM].forEach(p => D.P[p].spec.forEach(x => { if (!labels.includes(x[0])) labels.push(x[0]); }));
-      const val = (p, l) => { const x = D.P[p].spec.find(y => y[0] === l); return x ? x[1] : undefined; };
+      const labels = []; ['brezo3', 'aurae3', ...CM].forEach(p => D.P[p].spec.forEach(x => { if (!labels.includes(x[0]) && !CMP_OFF.includes(x[0])) labels.push(x[0]); }));
+      labels.splice(labels.indexOf('Sealing speed') + 1, 0, 'Production');
+      const val = (p, l) => { if (l === 'Production') return CPM[p] + ' caps/min'; const x = D.P[p].spec.find(y => y[0] === l); return x ? x[1] : undefined; };
       const cell = v => v === undefined ? '<span class="p-note">—</span>' : v === null ? '<span class="p-note">On request</span>' : cv(v);
       $('#bzCmp', r).innerHTML = `<thead><tr><th></th>${CM.map(p => `<th class="${p === cur ? 'cur' : ''}"><img src="img/${D.P[p].sm || D.P[p].img}" alt="">${esc(D.P[p].name)}</th>`).join('')}</tr></thead><tbody>` +
         labels.map(l => { const vs = CM.map(p => String(val(p, l))); const same = vs.every(v => v === vs[0]); return `<tr class="${same ? 'same' : ''}"><th scope="row">${esc(l)}</th>${CM.map(p => `<td class="${p === cur ? 'cur' : ''}">${cell(val(p, l))}</td>`).join('')}</tr>`; }).join('') + '</tbody>';
@@ -154,7 +156,7 @@ const aurae = {
     <div class="p-wrap"><section class="au-hero" data-hero><div><p class="p-kick">ICS · Aurae series</p><h1 class="au-title">Aurae <em>3</em></h1><p class="au-sub">Water cooled. High speed.</p>
       <div class="p-actions"><a class="p-btn acc" href="#enq">Ask for a quote</a><button class="p-btn" type="button" data-sl="aurae3">☆ Shortlist</button></div></div>
       <div class="p-stage" id="auStage"><canvas aria-label="3D model of the Aurae 3 with its chiller. Drag to turn."></canvas><div class="p-ov"><div class="p-sbar t"><button class="p-sbtn acc" type="button" data-flow aria-pressed="true">Cooling loop on</button></div><span class="p-cap">Coolant runs from the chiller to the sealing head and back. Loop drawn for illustration.</span></div></div></section>
-      <hr class="au-rule"><div class="au-nums"><div><b><span data-count="80">80</span></b><span>ft/min line speed</span></div><div><b>20–150</b><span>mm neck diameter</span></div><div><b>Water</b><span>cooled, with demineralised water</span></div></div></div>
+      <hr class="au-rule"><div class="au-nums"><div><b>80–120</b><span>ft/min line speed</span></div><div><b>20–150</b><span>mm neck diameter</span></div><div><b>Water</b><span>cooled, with demineralised water</span></div></div></div>
     <section class="p-sec"><div class="p-wrap"><p class="p-kick">Why water</p><div class="au-prose rv">
       <p>${esc(D.P.aurae3.desc)}</p>
       <p>${esc(D.sealing.what)}</p>
@@ -163,7 +165,6 @@ const aurae = {
     
     <section class="p-sec"><div class="p-wrap p-grid2"><div><h2 class="p-h2 rv">Specifications</h2>${U.specTable('aurae3')}</div><div><h2 class="p-h2 rv">Inside the Aurae 3</h2><div style="margin-top:22px">${U.list(D.P.aurae3.feats.concat(D.P.aurae3.safety))}</div></div></div></section>
     <section class="p-sec"><div class="p-wrap"><p class="p-kick">Sealed with ICS</p><div class="au-inds">${D.sealing.industries.map(n => `<span>${esc(n)}</span>`).join('')}</div></div></section>
-    <section class="p-sec" data-d3eb="The machine" data-d3h="What comes with an Aurae 3"><div class="p-wrap">${window.D3 ? D3.auParts() : ''}</div></section>
     ${U.faq(D.faq.sealing, 'Frequently asked questions')}${U.enquiry({ products: ['aurae3', 'brezo3', 'brezo2'], title: 'Talk to us about Aurae', fields: [['cap', 'Cap diameter', 'e.g. 110 mm'], ['speed', 'Line speed', 'e.g. 80 ft/min'], ['cont', 'Container', 'e.g. wide-mouth PP jar'], ['water', 'Chilled water on site?', 'Yes / no']] })}${U.footer()}`;
   },
   async init(r){
@@ -220,8 +221,7 @@ const films = {
     <section class="p-sec fm-pen-sec"><div class="p-wrap"><h2 class="p-h2 rv">The dyne pen test</h2><p class="p-sub">Draw across the film. On the untreated half your ink beads up; on the corona-treated half it lays flat in a smooth line, so print and adhesive bond.</p>
       <div class="fm-pen"><canvas id="fmPen" aria-label="A film split into untreated and corona-treated halves. Ink drawn on the untreated half breaks into beads; on the treated half it stays a smooth line."></canvas></div>
       <div class="p-actions" style="margin-top:14px;align-items:center"><button class="p-btn sm" type="button" id="fmPenClear">Clear the film</button><span class="p-note" style="margin:0">Press and drag anywhere on the film. Drawing is illustrative.</span></div></div></section>
-    <section class="p-sec"><div class="p-wrap p-grid2"><div><h2 class="p-h2 rv">What it treats</h2><div class="p-chips">${D.corona.substrates.map(s => `<span class="p-chip">${esc(s)}</span>`).join('')}</div><h3 class="p-h3" style="margin-top:26px">Where it’s used</h3><div class="p-chips">${D.corona.applications.map(s => `<span class="p-chip">${esc(s)}</span>`).join('')}</div></div>
-      <div><h2 class="p-h2 rv">Why ACT</h2>${U.list(D.corona.benefits)}</div></div></section>
+    <section class="p-sec fm-why" data-d3eb="ACT" data-d3h="Why ACT"><div class="p-wrap">${U.list(D.corona.benefits)}</div></section>
     ${U.faq(D.faq.corona)}${U.enquiry({ products: FILMS, title: 'Size a treater for your line', sub: 'Arshad needs six things to size a treater. The finder above has already filled in two.', fields: [['material', 'Material', 'e.g. LDPE blown film'], ['width', 'Maximum width', 'e.g. 1300 mm'], ['speed', 'Maximum line speed', 'e.g. 120 m/min'], ['sides', 'Sides treated', 'One or both'], ['gauge', 'Gauge range', 'e.g. 20–80 micron'], ['app', 'Application', 'e.g. lamination']] })}${U.footer()}`;
   },
   init(r){

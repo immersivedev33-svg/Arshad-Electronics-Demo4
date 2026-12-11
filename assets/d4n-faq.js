@@ -140,6 +140,13 @@
       'El aceite debe cambiarse cada año.',
       'Когда менять масло в высоковольтном трансформаторе (EHT)?',
       'Масло нужно менять каждый год.'],
+    // 11 Dec (Zaid, 10 Dec): new question; general answer until Arshad gives the exact grade
+    ['c19b', 'care', 'What is the grade of EHT oil?',
+      'The EHT uses transformer-grade insulating oil. Please contact us for the exact grade for your machine.',
+      '¿Qué grado de aceite usa el EHT?',
+      'El EHT usa aceite aislante de grado transformador. Contáctenos para conocer el grado exacto para su máquina.',
+      'Какое масло используется в высоковольтном трансформаторе (EHT)?',
+      'В EHT используется трансформаторное изоляционное масло. Свяжитесь с нами, чтобы узнать точную марку для вашей машины.'],
     ['c20', 'care', 'Can moisture damage the insulator?',
       'Yes, moisture damages the insulator.',
       '¿Puede la humedad dañar el aislador?',
